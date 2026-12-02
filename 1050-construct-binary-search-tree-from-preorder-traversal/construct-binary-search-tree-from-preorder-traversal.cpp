@@ -15,7 +15,6 @@ public:
         if (index == preorder.size() || preorder[index] > upperBound) {
             return nullptr;
         }
-        
         TreeNode* root = new TreeNode(preorder[index++]);
         
         root->left = build(preorder, index, root->val);
