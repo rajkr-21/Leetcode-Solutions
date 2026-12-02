@@ -11,25 +11,21 @@
  */
 class Solution {
 public:
-    TreeNode* insertIntoBST(TreeNode* root, int val) {
-        if (!root) {
-            return new TreeNode(val);
+    TreeNode* build(vector<int>& preorder, int& index, int upperBound) {
+        if (index == preorder.size() || preorder[index] > upperBound) {
+            return nullptr;
         }
-        if (val < root->val) {
-            root->left = insertIntoBST(root->left, val);
-        } else {
-            root->right = insertIntoBST(root->right, val);
-        }
+        
+        TreeNode* root = new TreeNode(preorder[index++]);
+        
+        root->left = build(preorder, index, root->val);
+        root->right = build(preorder, index, upperBound);
+        
         return root;
     }
 
     TreeNode* bstFromPreorder(vector<int>& preorder) {
-        if (preorder.empty()) return nullptr;
-        
-        TreeNode* root = new TreeNode(preorder[0]);
-        for (int i = 1; i <preorder.size(); i++) {
-            insertIntoBST(root, preorder[i]);
-        }
-        return root;
+        int index = 0;
+        return build(preorder, index, INT_MAX);
     }
 };
