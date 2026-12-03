@@ -1,12 +1,13 @@
 class Solution {
 public:
     bool canAliceWin(int n) {
-        int s = 10;
+        int a=10; //alice starts
         bool alice = true;
 
-        while(n >= s){
-            n -=s;
-            s--;
+        while(n >= a){
+            n -= a;
+            a--;
+            //switch alice and bob 
             alice = !alice;
         }
         return !alice;
