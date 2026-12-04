@@ -11,29 +11,17 @@
  */
 class Solution {
 public:
-    int getHeight(TreeNode* root) {
-        if (!root) return 0;
-        return 1+ max(getHeight(root->left), getHeight(root->right));
+    vector<int> sum = {INT_MIN};
+    void dfs(TreeNode* Node, int level=1){
+        if (!Node) return;
+        if (sum.size() == level) sum.push_back(Node->val);
+        else sum[level]+= Node->val;
+        dfs(Node->left, level+1);
+        dfs(Node->right, level+1);
     }
-
-    int getLevelSum(TreeNode* root, int level) {
-        if (!root) return 0;
-        if (level == 1) return root->val;
-        return getLevelSum(root->left, level - 1) + getLevelSum(root->right, level - 1);
-    }
-
     int maxLevelSum(TreeNode* root) {
-        int height = getHeight(root);
-        int maxSum = INT_MIN;
-        int ansLevel = 0;
-
-        for (int level = 1; level <= height; ++level) {
-            int currentSum = getLevelSum(root, level);
-            if (currentSum > maxSum) {
-                maxSum = currentSum;
-                ansLevel = level;
-            }
-        }
-        return ansLevel;
+        dfs(root);
+        return max_element(sum.begin(), sum.end()) -sum.begin();
+        
     }
 };
