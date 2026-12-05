@@ -23,7 +23,9 @@ public:
     void display(Node* root, vector<int>&ans){
         if(!root) return;
         ans.push_back(root->val);
-        for(auto x : root->children) display(x,ans);
+        for(auto x : root->children){
+            display(x, ans);
+        }
     }
 
     vector<int> preorder(Node* root) {
