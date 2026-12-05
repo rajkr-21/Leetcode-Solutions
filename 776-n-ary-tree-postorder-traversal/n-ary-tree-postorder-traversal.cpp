@@ -22,9 +22,12 @@ class Solution {
 public:
     void display(Node* root, vector<int>&ans){
         if(!root) return;
-        for(auto x : root->children) display(x, ans);
+        for(auto x : root->children){
+            display(x,ans);
+        }
         ans.push_back(root->val);
     }
+    
     vector<int> postorder(Node* root) {
         vector<int> ans;
         display(root, ans);
