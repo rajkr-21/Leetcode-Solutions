@@ -11,22 +11,27 @@
  */
 class Solution {
 public:
-    void dfs(TreeNode* node, int level, vector<int>& res) {
-        if(!node) return;
-
-        if (level == res.size()) {
-            res.push_back(node->val);
-        } else {
-            res[level] = max(res[level], node->val);
-        }
-
-        dfs(node->left, level + 1, res);
-        dfs(node->right, level + 1, res);
-    }  
-
     vector<int> largestValues(TreeNode* root) {
-        vector<int> res;
-        dfs(root, 0, res);
-        return res;
-    }  
+        if (!root) return {};
+        
+        vector<int>ans;
+        queue<TreeNode*>q;
+        q.push(root);
+        
+        while(!q.empty()){
+            int n = q.size();
+            int m = INT_MIN; //largest value
+            
+            for(int i = 0; i <n; i++){
+                TreeNode* t = q.front(); q.pop();
+                
+                m = max(m, t->val);
+                
+                if (t->left) q.push(t->left);
+                if (t->right) q.push(t->right);
+            }
+            ans.push_back(m);
+        }
+        return ans;
+    }
 };
