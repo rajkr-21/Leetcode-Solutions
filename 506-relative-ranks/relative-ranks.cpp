@@ -4,17 +4,22 @@ public:
         int n = score.size();
         vector<string> answer(n);
         
-        for (int i = 0; i < n; ++i) {
-            int rank = 1;
-            for (int j = 0; j < n; ++j) {
-                if (score[j] > score[i]) {
-                    rank++;
-                }
-            }
-            if (rank == 1) answer[i] = "Gold Medal";
-            else if (rank == 2) answer[i] = "Silver Medal";
-            else if (rank == 3) answer[i] = "Bronze Medal";
-            else answer[i] = to_string(rank);
+        priority_queue<pair<int,int>>pq;
+        for (int i = 0; i < n; ++i){
+            pq.push({score[i], i});
+        }
+        
+        int rank = 1;
+        while (!pq.empty()){
+            int idx = pq.top().second;
+            pq.pop();
+            
+            if(rank == 1) answer[idx] = "Gold Medal";
+            else if(rank == 2) answer[idx] = "Silver Medal";
+            else if(rank == 3) answer[idx] = "Bronze Medal";
+            else answer[idx] = to_string(rank);
+            
+            rank++;
         }
         return answer;
     }
