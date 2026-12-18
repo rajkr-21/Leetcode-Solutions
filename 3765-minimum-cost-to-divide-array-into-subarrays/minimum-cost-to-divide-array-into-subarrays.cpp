@@ -13,7 +13,7 @@ public:
         vector<long long> dp(n + 1, LLONG_MAX);
         dp[n] = 0;
 
-        for (int l = n - 1; l >= 0; --l) {
+        for (int l = n - 1; l >= 0; l--) {
             long long suffixCost = prefCost[n] - prefCost[l];
 
             for (int r = l; r < n; ++r) {
@@ -22,7 +22,6 @@ public:
                 dp[l] = min(dp[l], curr);
             }
         }
-
         return dp[0];
     }
 };
